@@ -11,7 +11,7 @@ diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/
 index 2080092b9d9b9..3d4a84479ecaa 100644
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -6628,7 +6628,7 @@ static const struct mtk_soc_data mt7987_data = {
+@@ -6634,7 +6634,7 @@ static const struct mtk_soc_data mt7987_data = {
  	.hash_offset = 4,
  	.has_accounting = true,
  	.foe_entry_size = MTK_FOE_ENTRY_V3_SIZE,
@@ -20,7 +20,7 @@ index 2080092b9d9b9..3d4a84479ecaa 100644
  	.tx = {
  		.desc_size = sizeof(struct mtk_tx_dma_v2),
  		.dma_max_len = MTK_TX_DMA_BUF_LEN_V2,
-@@ -6638,7 +6638,7 @@ static const struct mtk_soc_data mt7987_data = {
+@@ -6644,7 +6644,7 @@ static const struct mtk_soc_data mt7987_data = {
  	},
  	.rx = {
  		.desc_size = sizeof(struct mtk_rx_dma_v2),

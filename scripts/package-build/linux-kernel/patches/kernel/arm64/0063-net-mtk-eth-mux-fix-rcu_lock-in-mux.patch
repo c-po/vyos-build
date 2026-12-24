@@ -14,7 +14,7 @@ diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/
 index dee045cdec12f..a78eca446152c 100644
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -5310,6 +5310,37 @@ static const struct net_device_ops mtk_netdev_ops = {
+@@ -5316,6 +5316,37 @@ static const struct net_device_ops mtk_netdev_ops = {
  	.ndo_select_queue	= mtk_select_queue,
  };
  
@@ -52,7 +52,7 @@ index dee045cdec12f..a78eca446152c 100644
  static void mux_poll(struct work_struct *work)
  {
  	struct mtk_mux *mux = container_of(work, struct mtk_mux, poll.work);
-@@ -5317,8 +5348,10 @@ static void mux_poll(struct work_struct *work)
+@@ -5323,8 +5354,10 @@ static void mux_poll(struct work_struct *work)
  	struct mtk_eth *eth = mac->hw;
  	struct net_device *dev = eth->netdev[mac->id];
  	unsigned int new_channel;
@@ -63,7 +63,7 @@ index dee045cdec12f..a78eca446152c 100644
  	if (IS_ERR(mux->mod_def0_gpio) || IS_ERR(mux->chan_sel_gpio))
  		goto reschedule;
  
-@@ -5328,23 +5361,52 @@ static void mux_poll(struct work_struct *work)
+@@ -5334,23 +5367,52 @@ static void mux_poll(struct work_struct *work)
  	if (mux->channel == new_channel || !netif_running(dev))
  		goto reschedule;
  
@@ -121,7 +121,7 @@ index dee045cdec12f..a78eca446152c 100644
  reschedule:
  	mod_delayed_work(system_wq, &mux->poll, msecs_to_jiffies(100));
  }
-@@ -5355,7 +5417,6 @@ static int mtk_add_mux_channel(struct mtk_mux *mux, struct device_node *np)
+@@ -5361,7 +5423,6 @@ static int mtk_add_mux_channel(struct mtk_mux *mux, struct device_node *np)
  	struct mtk_mac *mac = mux->mac;
  	struct mtk_eth *eth = mac->hw;
  	struct mtk_mux_data *data;
@@ -129,7 +129,7 @@ index dee045cdec12f..a78eca446152c 100644
  	phy_interface_t phy_mode;
  	int id, err;
  
-@@ -5382,17 +5443,18 @@ static int mtk_add_mux_channel(struct mtk_mux *mux, struct device_node *np)
+@@ -5388,17 +5449,18 @@ static int mtk_add_mux_channel(struct mtk_mux *mux, struct device_node *np)
  		goto err_free_data;
  	}
  
@@ -151,7 +151,7 @@ index dee045cdec12f..a78eca446152c 100644
  	mux->data[id] = data;
  
  	return 0;
-@@ -5463,7 +5525,7 @@ static int mtk_add_mux(struct mtk_eth *eth, struct device_node *np)
+@@ -5469,7 +5531,7 @@ static int mtk_add_mux(struct mtk_eth *eth, struct device_node *np)
  
  	eth->mux[id] = mux;
  	mux->mac = eth->mac[id];
@@ -160,7 +160,7 @@ index dee045cdec12f..a78eca446152c 100644
  
  	mux->mod_def0_gpio = fwnode_gpiod_get_index(of_fwnode_handle(np),
  				"mod-def0", 0, GPIOD_IN |
-@@ -5494,8 +5556,12 @@ static int mtk_add_mux(struct mtk_eth *eth, struct device_node *np)
+@@ -5500,8 +5562,12 @@ static int mtk_add_mux(struct mtk_eth *eth, struct device_node *np)
  			of_node_put(child);
  			goto err_put_chan_sel;
  		}

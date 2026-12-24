@@ -38,7 +38,7 @@ diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/
 index a78eca446152c..c074f2f29a17b 100644
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -5877,7 +5877,11 @@ static int mtk_sgmii_init(struct mtk_eth *eth)
+@@ -5883,7 +5883,11 @@ static int mtk_sgmii_init(struct mtk_eth *eth)
  		regmap = syscon_node_to_regmap(np);
  		flags = 0;
  		if (of_property_read_bool(np, "mediatek,pnswap"))

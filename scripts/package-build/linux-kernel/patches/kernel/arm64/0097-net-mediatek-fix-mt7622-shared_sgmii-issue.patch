@@ -15,7 +15,7 @@ diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/
 index 3d4a84479ecaa..984cad04b5751 100644
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -5803,9 +5803,19 @@ static int mtk_add_mac(struct mtk_eth *eth, struct device_node *np)
+@@ -5809,9 +5809,19 @@ static int mtk_add_mac(struct mtk_eth *eth, struct device_node *np)
  			mac->phylink_config.available_pcs = mac->available_pcs;
  			mac->phylink_config.num_available_pcs = count;
  		} else {

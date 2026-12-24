@@ -12,7 +12,7 @@ diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/
 index 86477a5ca7b7d..b9d30ecb0baa2 100644
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -4369,10 +4369,13 @@ static void mtk_hw_warm_reset(struct mtk_eth *eth)
+@@ -4375,10 +4375,13 @@ static void mtk_hw_warm_reset(struct mtk_eth *eth)
  static bool mtk_hw_check_dma_hang(struct mtk_eth *eth)
  {
  	const struct mtk_reg_map *reg_map = eth->soc->reg_map;
@@ -28,7 +28,7 @@ index 86477a5ca7b7d..b9d30ecb0baa2 100644
  	bool qfsm_hang, qfwd_hang;
  	bool ret = false;
  
-@@ -4408,12 +4411,19 @@ static bool mtk_hw_check_dma_hang(struct mtk_eth *eth)
+@@ -4414,12 +4417,19 @@ static bool mtk_hw_check_dma_hang(struct mtk_eth *eth)
  	gdm2_tx = FIELD_GET(GENMASK(31, 16), mtk_r32(eth, MTK_FE_GDM2_FSM)) > 0;
  	gmac1_tx = FIELD_GET(GENMASK(31, 24), mtk_r32(eth, MTK_MAC_FSM(0))) != 1;
  	gmac2_tx = FIELD_GET(GENMASK(31, 24), mtk_r32(eth, MTK_MAC_FSM(1))) != 1;
@@ -51,7 +51,7 @@ index 86477a5ca7b7d..b9d30ecb0baa2 100644
  		if (++eth->reset.qdma_hang_count > 2) {
  			eth->reset.qdma_hang_count = 0;
  			ret = true;
-@@ -4435,12 +4445,47 @@ static bool mtk_hw_check_dma_hang(struct mtk_eth *eth)
+@@ -4441,12 +4451,47 @@ static bool mtk_hw_check_dma_hang(struct mtk_eth *eth)
  		goto out;
  	}
  

@@ -27,7 +27,7 @@ index b9d30ecb0baa2..dee045cdec12f 100644
  #include <linux/jhash.h>
  #include <linux/bitfield.h>
  #include <net/dsa.h>
-@@ -5309,6 +5310,207 @@ static const struct net_device_ops mtk_netdev_ops = {
+@@ -5315,6 +5316,207 @@ static const struct net_device_ops mtk_netdev_ops = {
  	.ndo_select_queue	= mtk_select_queue,
  };
  
@@ -235,7 +235,7 @@ index b9d30ecb0baa2..dee045cdec12f 100644
  static int mtk_add_mac(struct mtk_eth *eth, struct device_node *np)
  {
  	const struct phylink_mac_ops *mac_ops = &mtk_phylink_ops;
-@@ -5648,7 +5850,7 @@ static int mtk_setup_legacy_sram(struct mtk_eth *eth, struct resource *res)
+@@ -5654,7 +5856,7 @@ static int mtk_setup_legacy_sram(struct mtk_eth *eth, struct resource *res)
  static int mtk_probe(struct platform_device *pdev)
  {
  	struct resource *res = NULL;
@@ -244,7 +244,7 @@ index b9d30ecb0baa2..dee045cdec12f 100644
  	struct mtk_eth *eth;
  	char *irqname;
  	int err, i;
-@@ -5908,6 +6110,26 @@ static int mtk_probe(struct platform_device *pdev)
+@@ -5914,6 +6116,26 @@ static int mtk_probe(struct platform_device *pdev)
  			goto err_free_dev;
  	}
  
@@ -271,7 +271,7 @@ index b9d30ecb0baa2..dee045cdec12f 100644
  	if (eth->soc->offload_version) {
  		u8 ppe_num = eth->soc->ppe_num;
  
-@@ -6000,6 +6222,7 @@ static int mtk_probe(struct platform_device *pdev)
+@@ -6006,6 +6228,7 @@ static int mtk_probe(struct platform_device *pdev)
  		free_netdev(eth->dummy_dev);
  	}
  	mtk_ppe_deinit(eth);
@@ -279,7 +279,7 @@ index b9d30ecb0baa2..dee045cdec12f 100644
  	mtk_mdio_cleanup(eth);
  err_free_dev:
  	mtk_free_dev(eth);
-@@ -6047,6 +6270,7 @@ static void mtk_remove(struct platform_device *pdev)
+@@ -6053,6 +6276,7 @@ static void mtk_remove(struct platform_device *pdev)
  	mtk_cleanup(eth);
  	free_netdev(eth->dummy_dev);
  	mtk_mdio_cleanup(eth);
