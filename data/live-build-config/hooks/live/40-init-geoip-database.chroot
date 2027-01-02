@@ -10,20 +10,18 @@ OUT_PATH="/usr/share/vyos-geoip/dbip-country-lite.csv.gz"
 ASN_URL="https://download.db-ip.com/free/dbip-asn-lite-${DATE_SUFFIX}.csv.gz"
 ASN_OUT_PATH="/usr/share/vyos-geoip/dbip-asn-lite.csv.gz"
 
+# T9965: without the data the image ships an empty GeoIP database and
+# firewall geoip rules silently match nothing - abort the build instead
 mkdir -p $(dirname $OUT_PATH)
-curl -sSfL -o $OUT_PATH $URL
-
-if [ $? -ne 0 ]; then
-    echo "Failed to download GeoIP country-code database"
-    rm $OUT_PATH
+if ! curl -sSfL -o $OUT_PATH $URL; then
+    echo "E: Failed to download GeoIP country-code database from $URL"
+    exit 1
 fi
 
 mkdir -p $(dirname $ASN_OUT_PATH)
-curl -sSfL -o $ASN_OUT_PATH $ASN_URL
-
-if [ $? -ne 0 ]; then
-    echo "Failed to download GeoIP ASN database"
-    rm $ASN_OUT_PATH
+if ! curl -sSfL -o $ASN_OUT_PATH $ASN_URL; then
+    echo "E: Failed to download GeoIP ASN database from $ASN_URL"
+    exit 1
 fi
 
 # Generate sqlite database
